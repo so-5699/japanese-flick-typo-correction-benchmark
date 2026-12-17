@@ -1,0 +1,15 @@
+{
+  "none": 0.0,
+  "modifier_omission_dakuten": 0.7,
+  "modifier_omission_small": 0.7,
+  "modifier_extra": 1.2,
+  "direction_to_center": 1.0,
+  "same_key_direction": 1.6,
+  "adjacent_key_same_direction": 1.8,
+  "adjacent_key_tap": 2.2,
+  "deletion_sokuon": 1.1,
+  "deletion": 2.0,
+  "insertion_double": 1.8,
+  "transposition": 1.7,
+  "two_errors": 3.2
+}

@@ -1,0 +1,40 @@
+{
+  "records": 1847,
+  "seeds": 317,
+  "by_error_type": {
+    "adjacent_key_same_direction": 240,
+    "adjacent_key_tap": 180,
+    "deletion": 62,
+    "deletion_sokuon": 21,
+    "direction_to_center": 180,
+    "insertion_double": 110,
+    "modifier_extra": 130,
+    "modifier_omission_dakuten": 139,
+    "modifier_omission_small": 42,
+    "none": 317,
+    "same_key_direction": 240,
+    "transposition": 110,
+    "two_errors": 76
+  },
+  "by_split": {
+    "dev": 289,
+    "test": 261,
+    "train": 1297
+  },
+  "by_domain": {
+    "daily": 458,
+    "entertainment": 51,
+    "food": 120,
+    "health": 84,
+    "money": 30,
+    "school": 120,
+    "shopping": 57,
+    "sports": 49,
+    "tech": 342,
+    "travel": 247,
+    "weather": 61,
+    "work": 228
+  },
+  "negatives": 317,
+  "ambiguous_observed_common_reading": 15
+}

@@ -1,0 +1,26 @@
+japanese-flick-typo-correction-benchmark
+
+This product includes a reference implementation developed for
+evaluating Japanese flick-input mistap correction.
+
+External data used to build the reference language model and to
+evaluate the system (data itself is NOT redistributed in this
+repository; attribution only):
+
+- Tatoeba Japanese sentences — CC BY 2.0 FR
+- SNOW T15/T23 (NLP Laboratory, Nagaoka University of Technology)
+  — CC BY 4.0
+- Common Voice Japanese sentences (validated sentences from a public
+  mirror) — CC0
+- mitsume-v1-dataset, Wikipedia portion excluded — per-source
+  licenses (web/casual: ODC-BY 1.0 + Common Crawl terms;
+  kokkai/gov: CC BY 4.0)
+- Flick-Error-Dataset (enfance-prog) — MIT
+- JWTD v1 — CC BY-SA 3.0 (aggregate statistics only)
+- GitHub Typo Corpus — per-source-repository licenses
+  (aggregate statistics only)
+- aozorabunko-clean (globis-university) — CC BY 4.0
+  (independent evaluation set construction only)
+
+pykakasi (GPL-3.0-or-later) is used only by the scripts under
+preprocessing/ and is not bundled with this repository.
