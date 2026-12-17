@@ -10,7 +10,7 @@
 | 2026-12-16 | azooKey 従来型 typo on（外部ベースライン、セッション評価） | 21.9% | summary_run |
 | 2026-12-16 | azooKey 従来型 typo off | 14.3% | summary_run |
 | 2026-12-16 | azooKey Zenzai auto | 17.2% | summary_run |
-| 2026-12-16 | 訓練ベースライン補正器（拡張合成LM） | 28.9% | training/REPORT |
+| 2026-12-16 | 訓練ベースラインのタイポ補正器（拡張合成LM） | 28.9% | training/REPORT |
 | 2026-12-16 | 比較 (a) 拡張訓練LM | 27.4% | comparison/REPORT |
 | 2026-12-16 | 比較 (b) Flick Balance LM | 20.5% | comparison/REPORT |
 | 2026-12-16 | combined (a) 拡張のみ | 27.6% | combined/REPORT |
@@ -51,7 +51,7 @@
 ## 累積評価回数
 
 - 台帳で確認できる評価は **38回**（azooKey外部ベースライン3回を
-  含む。自作補正器のみでは35回）。
+  含む。自作のタイポ補正器のみでは35回）。
 - 外部レビューの推定「最低23回」を上回る。いずれも下限であり、
   初期の探索的評価（combined以前の調整時など）は記録が残って
   いない分を含む。

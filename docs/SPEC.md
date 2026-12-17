@@ -33,7 +33,7 @@ Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
 | Pass-Through Accuracy | クリーン行 | top1 = input | クリーン行 | なし |
 | correction precision | 変更行 | top1=intended かつ top1≠input | top1≠input の行 | なし |
 | correction coverage / attempt rate | 全行 | top1 ≠ input | 全行 | なし |
-| harmful correction（有害補正、全行版） | 全行 | lev(top1,intended) > lev(input,intended) | 全行 | なし |
+| harmful correction（有害なタイポ補正、全行版） | 全行 | lev(top1,intended) > lev(input,intended) | 全行 | なし |
 | harmful_rate_error（誤り行版、mid指標） | 誤り行 | 同上 | 誤り行 | なし |
 | edit precision/recall/F1 | 全行 | input→intended の編集操作集合と input→top1 の操作集合の共通部分 | 各操作総数 | なし |
 | CER | 全行 | Σ lev(top1,intended) | Σ len(intended) | なし |
@@ -49,7 +49,7 @@ lev は Levenshtein 距離（かな単位）。harmful は「直そうとして
 margin = score(top1) − score(identity)。自動置換は
 「top1 ≠ input かつ margin ≥ τ」のときだけ行う。
 提示（presented）は「自動置換されず、top1 ≠ input」
-（補正候補プロンプトが出る状態）。top1 = input の行は、
+（タイポ補正の候補プロンプトが出る状態）。top1 = input の行は、
 下位候補があっても提示に数えない。
 
 | 指標 | 対象行 | 分子 | 分母 | τ |

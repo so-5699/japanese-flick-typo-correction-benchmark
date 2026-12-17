@@ -24,7 +24,7 @@
 - ライセンス／アクセス形態：ACL Anthology 収録。ライセンス未確認。PDF全文確認済み
 - 用途：単語LM併用を検証したが悪化し不採用
 
-### 4. Suzuki & Gao (2012) — 補正と変換の共同順位付け（識別的並べ替えモデル）
+### 4. Suzuki & Gao (2012) — タイポ補正と変換の共同順位付け（識別的並べ替えモデル）
 - 著者：Suzuki、Gao（名は未確認）
 - URL：https://aclanthology.org/D12-1056.pdf （EMNLP-CoNLL 2012）
 - ライセンス／アクセス形態：CC BY-NC-SA 3.0扱い。PDF全文確認済み。データ・コード非公開
@@ -46,7 +46,7 @@
 - 著者：Ji Xin、Raphael Tang、Yaoliang Yu、Jimmy Lin
 - URL：https://aclanthology.org/2021.acl-long.84/
 - ライセンス／アクセス形態：ACL Anthology 収録。ライセンス未確認。PDF全文＋付録確認済み
-- 用途：正解が候補にない場合の有害補正スライスと信頼度評価を導入
+- 用途：正解が候補にない場合の有害なタイポ補正スライスと信頼度評価を導入
 
 ### 8. Mibayashi & Ohshima (2026) — 日本語LLMのIME誤りロバストネス
 - 著者：Mibayashi、Ohshima（名は未確認）
@@ -76,7 +76,7 @@
 - 著者：Ouyang et al.（その他の著者名は未確認）
 - URL：https://arxiv.org/abs/1704.03987
 - ライセンス／アクセス形態：arXiv、ライセンス種別は未確認。全文確認済み
-- 用途：明示マージン＋妥当語ペナルティを検証し不採用。右文脈の事後補正は検討時の着想源
+- 用途：明示マージン＋妥当語ペナルティを検証し不採用。右文脈の事後タイポ補正は検討時の着想源
 
 ### 13. Cao et al. (2024) — Correction Acceptability Discrimination (CAD)
 - 著者：Cao et al.（その他の著者名は未確認）
@@ -136,7 +136,7 @@
 - 著者：菊地ら（著者名の詳細は未確認）
 - URL：https://www.ipsj.or.jp/10jigyo/fit/fit2011/program/abstract/E-056.html
 - ライセンス／アクセス形態：FIT2011 E-056。講演論文集は有料で **要旨のみ確認**（本文は取得不可）
-- 用途：変換時重み付き補正という構成の先行例として引用のみ。数値・評価条件は未確認のため根拠には使わない
+- 用途：変換時重み付きタイポ補正という構成の先行例として引用のみ。数値・評価条件は未確認のため根拠には使わない
 
 ---
 
@@ -163,7 +163,7 @@
 ### US 8,661,340 B2 — Input methods for device having multi-language environment
 - 発明者：未確認
 - URL：https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8661340
-- 関係：薄い。多言語候補UIが中心で、補正アルゴリズムとの関係は小さい
+- 関係：薄い。多言語候補UIが中心で、タイポ補正アルゴリズムとの関係は小さい
 
 注記：JP6404267B2 の存続期間（2036年頃）はプロジェクト内の観測値であり、法的な確定情報ではない。
 
