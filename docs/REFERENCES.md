@@ -208,7 +208,7 @@
 
 ### SNOW T15/T23
 - 作成者・配布者：長岡技術科学大学 自然言語処理研究室
-- URL：取得URL https://filedn.com/lit4DCIlHwxfS1gj9zcYuDJ/SNOW/T15-2020.1.7.xlsx ／ https://filedn.com/lit4DCIlHwxfS1gj9zcYuDJ/SNOW/T23-2020.1.7.xlsx 、HFミラー https://huggingface.co/datasets/SNOW-NLP/snow_simplified_japanese_corpus
+- URL：取得URL https://filedn.com/lit4DCIlHwxfS1gj9zcYuDJ/SNOW/T15-2020.1.7.xlsx ／ https://filedn.com/lit4DCIlHwxfS1gj9zcYuDJ/SNOW/T23-2020.1.7.xlsx ／ HFミラー https://huggingface.co/datasets/SNOW-NLP/snow_simplified_japanese_corpus
 - ライセンス：CC BY 4.0
 - 用途：やさしい日本語LM（43,809行）と hard negative に使用
 
