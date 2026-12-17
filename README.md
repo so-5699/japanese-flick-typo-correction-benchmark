@@ -25,7 +25,7 @@
 - `benchmark/` — ベンチマーク生成器（`generate.py`）、採点スクリプト（`score.py`）、コスト事前分布（`cost_priors.json`）、ベンチマーク本体（`data.jsonl`、Hugging Face と同一物）
 - `harness/` — リファレンス実装と実験スクリプト本体。候補生成器（`corrector.py` / `corrector_v2.py`）、加重文字 LM（`run_combined.py`）、検証用パイプライン（`run_improvement3.py`）、隣キータップ対策（`run_improvement12*.py`）、識別的並べ替えモデル（`run_improvement13.py` / `run_improvement14.py`）、v1 最終版（`run_improvement15*.py`）、訓練データ生成器と評価（`generate_training.py` / `evaluate.py`）
 - `preprocessing/` — LM 前処理スクリプト（本体コードとは別枠。下記の `pykakasi` 依存を参照）
-- `docs/` — 指標仕様（`SPEC.md` / `SPEC_ADDENDUM.md`）、評価台帳（`EVALUATION_LEDGER.md`）、v1 確定記録（`FREEZE.md`）、参照資料一覧（`REFERENCES.md`）、実験記録一覧（`EXPERIMENTS.md`）
+- `docs/` — 指標仕様（`SPEC.md` / `SPEC_ADDENDUM.md`）、評価台帳（`EVALUATION_LEDGER.md`）、v1 確定記録（`FREEZE.md`）、参照資料一覧（`REFERENCES.md`）、実験記録一覧（`EXPERIMENTS.md` / `IMPROVEMENT_RECORDS.md`）
 
 ## LM 重みの再構築について
 
