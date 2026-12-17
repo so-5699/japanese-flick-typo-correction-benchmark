@@ -2,7 +2,7 @@
 
 対象ベンチマーク: `data.jsonl`（1,847件、手書きシード由来の合成
 ベンチマーク）。日付・構成・結果（全体R@1）の3列を基本とし、
-各 improvement の REPORT.md に記録された評価だけを起こした。
+各 improvement の REPORT.md に記録された評価だけを転記した。
 初期の探索的評価は網羅できていないため、累積回数は**下限**である。
 
 | 日付 | 構成 | 全体R@1 | 出典 |
@@ -10,7 +10,7 @@
 | 2026-12-16 | azooKey 従来型 typo on（外部ベースライン、セッション評価） | 21.9% | summary_run |
 | 2026-12-16 | azooKey 従来型 typo off | 14.3% | summary_run |
 | 2026-12-16 | azooKey Zenzai auto | 17.2% | summary_run |
-| 2026-12-16 | 訓練ベースライン訂正器（拡張合成LM） | 28.9% | training/REPORT |
+| 2026-12-16 | 訓練ベースライン補正器（拡張合成LM） | 28.9% | training/REPORT |
 | 2026-12-16 | 比較 (a) 拡張訓練LM | 27.4% | comparison/REPORT |
 | 2026-12-16 | 比較 (b) Flick Balance LM | 20.5% | comparison/REPORT |
 | 2026-12-16 | combined (a) 拡張のみ | 27.6% | combined/REPORT |
@@ -25,7 +25,7 @@
 | 2026-12-16 | improvement5 ＋Tatoeba LM | 56.2% | improvement5/REPORT |
 | 2026-12-16 | improvement5 Flick HP置換 | 32.8% | improvement5/REPORT |
 | 2026-12-16 | improvement5 ＋mozc gate | 35.1% | improvement5/REPORT |
-| 2026-12-16 | improvement5 ＋JWTD訂正側 | 49.3% | improvement5/REPORT |
+| 2026-12-16 | improvement5 ＋JWTD修正後文 | 49.3% | improvement5/REPORT |
 | 2026-12-16 | improvement6 A（mitsume）w0.3 | 43.3% | improvement6/REPORT |
 | 2026-12-16 | improvement6 A w1.0 | 41.3% | improvement6/REPORT |
 | 2026-12-16 | improvement6 B（種子）gate | 34.2% | improvement6/REPORT |
@@ -51,7 +51,7 @@
 ## 累積評価回数
 
 - 台帳で確認できる評価は **38回**（azooKey外部ベースライン3回を
-  含む。自作訂正器のみでは35回）。
+  含む。自作補正器のみでは35回）。
 - 外部レビューの推定「最低23回」を上回る。いずれも下限であり、
   初期の探索的評価（combined以前の調整時など）は記録が残って
   いない分を含む。
@@ -59,7 +59,7 @@
   Pareto通過後の凍結構成を1回」という運用だが、それ以前は
   複数条件のベンチマーク評価で条件選択に使った時期がある。
 
-## 再定義文案（未決定・ユーザーの判断待ち）
+## ベンチマークの位置づけ（再定義）
 
 > 本ベンチマーク（data.jsonl）は開発中に繰り返し評価されてきた
 > ため、「最終ホールドアウト」ではなく **v1開発・回帰ベンチマーク**

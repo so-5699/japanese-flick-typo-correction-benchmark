@@ -1,6 +1,6 @@
 # improvement20 SPEC — 指標辞書・右文脈再現仕様・再現性・汚染防止
 
-対象: improvement15 subset を既定とするフリック誤タップ訂正
+対象: improvement15 subset を既定とするフリック入力のタイポ補正
 （ベンチマーク全体 R@1 64.9%、誤り 57.9%、クリーン誤変更 1.6%、
 Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
 再現・解釈できるようにするための定義集である。数値そのものは
@@ -33,7 +33,7 @@ Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
 | Pass-Through Accuracy | クリーン行 | top1 = input | クリーン行 | なし |
 | correction precision | 変更行 | top1=intended かつ top1≠input | top1≠input の行 | なし |
 | correction coverage / attempt rate | 全行 | top1 ≠ input | 全行 | なし |
-| harmful correction（有害訂正、全行版） | 全行 | lev(top1,intended) > lev(input,intended) | 全行 | なし |
+| harmful correction（有害補正、全行版） | 全行 | lev(top1,intended) > lev(input,intended) | 全行 | なし |
 | harmful_rate_error（誤り行版、mid指標） | 誤り行 | 同上 | 誤り行 | なし |
 | edit precision/recall/F1 | 全行 | input→intended の編集操作集合と input→top1 の操作集合の共通部分 | 各操作総数 | なし |
 | CER | 全行 | Σ lev(top1,intended) | Σ len(intended) | なし |
@@ -49,7 +49,7 @@ lev は Levenshtein 距離（かな単位）。harmful は「直そうとして
 margin = score(top1) − score(identity)。自動置換は
 「top1 ≠ input かつ margin ≥ τ」のときだけ行う。
 提示（presented）は「自動置換されず、top1 ≠ input」
-（訂正候補プロンプトが出る状態）。top1 = input の行は、
+（補正候補プロンプトが出る状態）。top1 = input の行は、
 下位候補があっても提示に数えない。
 
 | 指標 | 対象行 | 分子 | 分母 | τ |
@@ -243,8 +243,8 @@ improvement20:
 
 ## 7. 未決定事項一覧
 
-- c2 境界特徴を既定化するか（ユーザーの選択待ち。improvement20
-  では既定を変更していない）。
+- c2 境界特徴を既定化するか（improvement20
+  時点で未決定。既定を変更していない）。
 - 合成データのライセンス（CC0 / CC BY 4.0）、コードライセンス、
   公開先アカウント／リポジトリ名／可視性。
 - 訓練データ・LM/reranker 重みの公開範囲。
