@@ -6,7 +6,7 @@
 
 - Dataset: https://huggingface.co/datasets/so-5699/japanese-flick-typo-correction-benchmark
 
-## v1 最終版と確定値
+## 最終版と確定値
 
 - 構成: 部分集合選択つきの候補並べ替えモデル（詳細は `docs/FREEZE.md` の `improvement15 subset`）
 - 全体 R@1: 64.9%
