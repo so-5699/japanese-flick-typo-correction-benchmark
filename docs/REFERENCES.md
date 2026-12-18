@@ -216,7 +216,7 @@
 - 作成者・配布者：Mozilla（Mozilla Data Collective）
 - URL：https://mozilladatacollective.com/datasets/cmxnwzlnc00ft07o0gn7dcb60 ／ 検証済みミラー https://huggingface.co/datasets/fsicoli/common_voice_22_0
 - ライセンス：CC0
-- 用途：自然文LM（重複除去後21,404行）。クリーン誤変更の抑制に効果
+- 用途：自然文LM（重複除去後21,404行）。クリーン誤補正の抑制に効果
 
 ### mitsume-v1-dataset
 - 作成者・配布者：sizumita

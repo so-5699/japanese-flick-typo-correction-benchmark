@@ -1,7 +1,7 @@
 # improvement20 SPEC — 指標辞書・右文脈再現仕様・再現性・汚染防止
 
 対象: improvement15 subset を既定とするフリック入力のタイポ補正
-（ベンチマーク全体 R@1 64.9%、誤り 57.9%、クリーン誤変更 1.6%、
+（ベンチマーク全体 R@1 64.9%、誤り 57.9%、クリーン誤補正 1.6%、
 Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
 再現・解釈できるようにするための定義集である。数値そのものは
 各 results.json が正本で、本書は定義のみを定める。
@@ -28,7 +28,7 @@ Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
 | overall R@1 | 全行 | top1 = intended | 全行 | なし |
 | error R@1 | 誤り行 | top1 = intended | 誤り行 | なし |
 | clean R@1 | クリーン行 | top1 = intended（=input） | クリーン行 | なし |
-| clean false correction（クリーン誤変更） | クリーン行 | top1 ≠ input | クリーン行 | なし |
+| clean false correction（クリーン誤補正） | クリーン行 | top1 ≠ input | クリーン行 | なし |
 | Recall@k（error） | 誤り行 | intended の順位 ≤ k | 誤り行 | なし |
 | Pass-Through Accuracy | クリーン行 | top1 = input | クリーン行 | なし |
 | correction precision | 変更行 | top1=intended かつ top1≠input | top1≠input の行 | なし |
@@ -55,13 +55,13 @@ margin = score(top1) − score(identity)。自動置換は
 | 指標 | 対象行 | 分子 | 分母 | τ |
 |---|---|---|---|---|
 | error auto correct（自動正解） | 誤り行 | 自動置換かつ top1=intended | 誤り行 | あり |
-| clean auto false（クリーン自動誤変更） | クリーン行 | 自動置換された行 | クリーン行 | あり |
+| clean auto false（クリーン自動誤補正） | クリーン行 | 自動置換された行 | クリーン行 | あり |
 | Top-5救済（not-auto分母、主定義） | 誤り行 | 自動置換されず、intended が top5 内の非identity候補 | 自動置換されなかった誤り行 | あり |
 | Top-5救済（imp17定義、not-fixed分母） | 誤り行 | 自動正解でなく、intended が top5 内の非identity候補 | 自動正解でない誤り行（自動誤置換を含む） | あり |
 | Top-5救済（presented-only） | 誤り行 | 提示され、intended が top5 内 | 提示された誤り行 | あり |
 | gold top5（全誤り） | 誤り行 | intended が top5 内の非identity候補 | 誤り行 | なし |
 | clean unnecessary presentation（不要提示） | クリーン行 | 提示された行 | クリーン行（all-clean版）／自動置換されなかったクリーン行（not-auto版） | あり |
-| auto precision（クリーン比率シナリオ） | 再重み付け | (1−s)·自動正解率 | (1−s)·誤り自動率 + s·クリーン自動誤変更率 | あり |
+| auto precision（クリーン比率シナリオ） | 再重み付け | (1−s)·自動正解率 | (1−s)·誤り自動率 + s·クリーン自動誤補正率 | あり |
 
 クリーン比率 s=90/95/99% は再重み付けシナリオであり、
 実測分布ではない。
@@ -164,7 +164,7 @@ improvement20/results.json の `reproducibility` に以下を記録する。
   メモリ状態から全体を書き直すため部分追記による重複は起きない。
   再起動時はキャッシュが残っていれば再利用、無ければ再生成する。
   比較を信頼する前に base の calibration OOF / validation が
-  improvement19 の値（CV誤り54.06%・クリーン誤変更7.29%、
+  improvement19 の値（CV誤り54.06%・クリーン誤補正7.29%、
   validation誤り50.53%・6.19%）を再現していることを確認する。
   行数は run.log と results.json の両方に残す。
 - 外部データ取得: LM 用コーパスは各 improvement の取得コードが
