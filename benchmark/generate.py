@@ -46,11 +46,17 @@ SMALL_OMISSION = {
     "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お",
     "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "っ": "つ", "ゎ": "わ",
 }
-EXTRA_MODIFIER = {v: k for k, v in {**DAKUTEN_OMISSION, **SMALL_OMISSION}.items()
-                  if v not in ("は", "ひ", "ふ", "へ", "ほ", "つ", "や", "ゆ", "よ")}
-# Prefer the most IME-relevant reverse mappings where several exist.
-EXTRA_MODIFIER.update({"は": "ば", "ひ": "び", "ふ": "ぶ", "へ": "べ", "ほ": "ぼ",
-                       "つ": "っ", "や": "ゃ", "ゆ": "ゅ", "よ": "ょ"})
+# NOTE (2026-12-18 spec fix): the former "modifier_extra" type
+# (seion -> dakuten, full-size -> small kana, i.e. adding a "゛゜小" tap
+# that the intended input never performs) was removed entirely: on a
+# 12-key flick keyboard those keys are never pressed for the intended
+# character, so the error is physically implausible.  The only modifier
+# error kept besides omissions is a tap-count shortfall on the modifier
+# key itself: intending a handakuten (2 taps) but stopping at dakuten
+# (1 tap).
+HANDTAKU_MISMATCH = {
+    "ぱ": "ば", "ぴ": "び", "ぷ": "ぶ", "ぺ": "べ", "ぽ": "ぼ",
+}
 
 # (left_context, intended_reading, intended_surface, domain)
 SEEDS = [
@@ -386,6 +392,27 @@ SEEDS += [
     ("消防車が", "きた", "来た", "daily"),
 ]
 
+SEEDS += [
+    # Added 2026-12-19: 14 hand-written seeds to bring the benchmark to
+    # exactly 1,800 records after the 2026-12-18 spec fix (1,726).
+    # Readings were checked to not overlap the existing seeds or the
+    # training data.
+    ("今夜は", "ぎゅうどんをつくる", "牛丼を作る", "food"),
+    ("帰りに", "こんびにへよる", "コンビニへ寄る", "daily"),
+    ("来週は", "しんかんせんでいく", "新幹線で行く", "travel"),
+    ("午後の", "かいぎはさんじからだ", "会議は三時からだ", "work"),
+    ("新しい", "でざいんをかえる", "デザインを変える", "tech"),
+    ("台風で", "でんしゃがとまる", "電車が止まる", "weather"),
+    ("駅前の", "でぱーとでかう", "デパートで買う", "shopping"),
+    ("毎朝", "じょぎんぐをする", "ジョギングをする", "sports"),
+    ("今度の", "こんさーとはどーむだ", "コンサートはドームだ", "entertainment"),
+    ("今月は", "でんきだいがたかい", "電気代が高い", "money"),
+    ("空港で", "ぱすぽーとをみせる", "パスポートを見せる", "travel"),
+    ("昨日から", "せきがとまらない", "咳が止まらない", "health"),
+    ("国語の", "さくぶんをかく", "作文を書く", "school"),
+    ("週末に", "どうぶつえんへいく", "動物園へ行く", "daily"),
+]
+
 LEFT_SURFACE = {
     "でんしゃで": "電車で", "めーるを": "メールを", "しゃしんを": "写真を",
     "ほてるに": "ホテルに", "くうこうまで": "空港まで", "きっぷを": "切符を",
@@ -448,7 +475,7 @@ COST_PRIORS = {
     "none": 0.0,
     "modifier_omission_dakuten": 0.7,
     "modifier_omission_small": 0.7,
-    "modifier_extra": 1.2,
+    "modifier_mismatch": 1.0,
     "direction_to_center": 1.0,
     "same_key_direction": 1.6,
     "adjacent_key_same_direction": 1.8,
@@ -481,9 +508,9 @@ def variants(reading: str):
         if ch in SMALL_OMISSION:
             yield ("modifier_omission_small", replace_at(reading, pos, SMALL_OMISSION[ch]),
                    pos, ch, SMALL_OMISSION[ch])
-        if ch in EXTRA_MODIFIER and ch not in DAKUTEN_OMISSION and ch not in SMALL_OMISSION:
-            yield ("modifier_extra", replace_at(reading, pos, EXTRA_MODIFIER[ch]),
-                   pos, ch, EXTRA_MODIFIER[ch])
+        if ch in HANDTAKU_MISMATCH:
+            yield ("modifier_mismatch", replace_at(reading, pos, HANDTAKU_MISMATCH[ch]),
+                   pos, ch, HANDTAKU_MISMATCH[ch])
 
         info = KANA_INFO.get(ch)
         if info:
@@ -573,7 +600,6 @@ def main():
         "direction_to_center": 180,
         "insertion_double": 110,
         "transposition": 110,
-        "modifier_extra": 130,
     }
     chosen = []
     for error_type, items in sorted(by_type.items()):
@@ -607,7 +633,9 @@ def main():
                               intended1 + intended2, observed1 + observed2))
             made += 1
     RNG.shuffle(two_error)
-    chosen.extend(two_error[:90])
+    # Cap lowered 90 -> 85 on 2026-12-19 so the total lands on exactly
+    # 1,800 records with the 14 seeds added above.
+    chosen.extend(two_error[:85])
 
     # Negatives: correct input must not be "corrected" away.
     negatives = [(i, seed, "none", seed[1], -1, "", "") for i, seed in enumerate(SEEDS)]

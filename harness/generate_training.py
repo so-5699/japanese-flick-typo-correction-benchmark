@@ -59,12 +59,16 @@ SMALL_OMISSION = {
     "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お",
     "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "っ": "つ", "ゎ": "わ",
 }
-EXTRA_MODIFIER = {"は": "ば", "ひ": "び", "ふ": "ぶ", "へ": "べ", "ほ": "ぼ",
-                  "つ": "っ", "や": "ゃ", "ゆ": "ゅ", "よ": "ょ",
-                  "か": "が", "き": "ぎ", "く": "ぐ", "け": "げ", "こ": "ご",
-                  "さ": "ざ", "し": "じ", "す": "ず", "せ": "ぜ", "そ": "ぞ",
-                  "た": "だ", "ち": "ぢ", "て": "で", "と": "ど",
-                  "あ": "ぁ", "い": "ぃ", "う": "ぅ", "え": "ぇ", "お": "ぉ"}
+# NOTE (2026-12-18 spec fix): the former "modifier_extra" type
+# (seion -> dakuten, full-size -> small kana) was removed entirely: on a
+# 12-key flick keyboard the "゛゜小" key is never pressed for the intended
+# character, so adding that tap is physically implausible.  The only
+# modifier error kept besides omissions is a tap-count shortfall on the
+# modifier key itself: intending a handakuten (2 taps) but stopping at
+# dakuten (1 tap).
+HANDTAKU_MISMATCH = {
+    "ぱ": "ば", "ぴ": "び", "ぷ": "ぶ", "ぺ": "べ", "ぽ": "ぼ",
+}
 
 # ---------------------------------------------------------------- vocabulary
 # (reading, surface, domain)
@@ -210,26 +214,29 @@ LEFT_TEMPLATES = [
 # estimate: same-key family largest, dakuten/small next, neighbouring keys,
 # then length-changing errors (JWTD cannot measure those well, so they are
 # given a deliberate floor rather than a JWTD-derived share).
+# 2026-12-18 spec fix: modifier_extra (0.04) removed; its share was
+# redistributed to same-key / dakuten-omission / adjacent types, and a
+# small share (0.005) given to the new modifier_mismatch type.
 MIXTURE = {
     "none": 0.20,
-    "same_key_direction": 0.16,
+    "same_key_direction": 0.17,
     "direction_to_center": 0.10,
-    "modifier_omission_dakuten": 0.14,
+    "modifier_omission_dakuten": 0.15,
     "modifier_omission_small": 0.05,
-    "modifier_extra": 0.04,
-    "adjacent_key_same_direction": 0.06,
-    "adjacent_key_tap": 0.06,
+    "modifier_mismatch": 0.005,
+    "adjacent_key_same_direction": 0.065,
+    "adjacent_key_tap": 0.065,
     "deletion_sokuon": 0.03,
     "deletion": 0.04,
     "insertion_double": 0.05,
     "transposition": 0.04,
-    "two_errors": 0.03,
+    "two_errors": 0.035,
 }
 assert abs(sum(MIXTURE.values()) - 1.0) < 1e-9
 
 PRIOR_COST = {
     "none": 0.0, "modifier_omission_dakuten": 0.7, "modifier_omission_small": 0.7,
-    "modifier_extra": 1.2, "direction_to_center": 1.0, "same_key_direction": 1.6,
+    "modifier_mismatch": 1.0, "direction_to_center": 1.0, "same_key_direction": 1.6,
     "adjacent_key_same_direction": 1.8, "adjacent_key_tap": 2.2,
     "deletion_sokuon": 1.1, "deletion": 2.0, "insertion_double": 1.8,
     "transposition": 1.7, "two_errors": 3.2,
@@ -322,9 +329,8 @@ def variants_of_type(reading: str, error_type: str):
             out.append((replace_at(reading, pos, DAKUTEN_OMISSION[ch]), pos, ch, DAKUTEN_OMISSION[ch]))
         elif error_type == "modifier_omission_small" and ch in SMALL_OMISSION:
             out.append((replace_at(reading, pos, SMALL_OMISSION[ch]), pos, ch, SMALL_OMISSION[ch]))
-        elif error_type == "modifier_extra" and ch in EXTRA_MODIFIER \
-                and ch not in DAKUTEN_OMISSION and ch not in SMALL_OMISSION:
-            out.append((replace_at(reading, pos, EXTRA_MODIFIER[ch]), pos, ch, EXTRA_MODIFIER[ch]))
+        elif error_type == "modifier_mismatch" and ch in HANDTAKU_MISMATCH:
+            out.append((replace_at(reading, pos, HANDTAKU_MISMATCH[ch]), pos, ch, HANDTAKU_MISMATCH[ch]))
         elif error_type == "deletion_sokuon" and ch == "っ":
             out.append((reading[:pos] + reading[pos + 1:], pos, ch, ""))
         elif error_type == "deletion" and ch in "んー" and 0 < pos < len(reading) - 1:

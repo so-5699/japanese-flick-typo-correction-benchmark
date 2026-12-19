@@ -99,6 +99,41 @@ class PhoneticAdjCorrector(p1.AdjTapCorrector):
         return list(base.items())
 
 
+HAND_PAIRS = {}
+for _a, _b in [("ば", "ぱ"), ("び", "ぴ"), ("ぶ", "ぷ"),
+               ("べ", "ぺ"), ("ぼ", "ぽ")]:
+    HAND_PAIRS[_a] = _b
+    HAND_PAIRS[_b] = _a
+
+
+class MismatchCorrector(PhoneticAdjCorrector):
+    """PhoneticAdjCorrector + dakuten <-> handakuten substitution tier.
+
+    Added 2026-12-19 (after the v1 freeze): the benchmark's
+    modifier_mismatch type (intended handakuten observed as dakuten,
+    e.g. ぷ -> ぶ) was structurally ungenerable because no channel
+    operation turned an observed dakuten kana into its handakuten
+    counterpart or back.  The tier offers exactly that swap at
+    mismatch_cost.  Cost 2.4 was selected on the OOD calibration set
+    (5-fold CV, improvement15 objective) and the change was adopted
+    under the criteria recorded in FREEZE.md (2026-12-19 entry):
+    modifier_mismatch R@1 0/12 -> 5/12 on the 1,800-record benchmark,
+    overall R@1 and clean false correction unchanged beyond noise.
+    """
+
+    def __init__(self, lm, mismatch_cost=2.4, **kwargs):
+        super().__init__(lm, **kwargs)
+        self.mismatch_cost = mismatch_cost
+
+    def _subs(self, ch):
+        base = dict(super()._subs(ch))
+        cand = HAND_PAIRS.get(ch)
+        if cand is not None and (cand not in base
+                                 or self.mismatch_cost < base[cand]):
+            base[cand] = self.mismatch_cost
+        return list(base.items())
+
+
 def phonetic_coverage():
     """Which phonetic-confusion pairs v1 / v1+adj tiers can generate."""
     from corrector import substitution_candidates

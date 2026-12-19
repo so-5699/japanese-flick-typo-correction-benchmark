@@ -117,8 +117,12 @@ _CORR = None
 
 def _init_gen(lm, kwargs):
     global _CORR
-    cls = combos.PhoneticAdjCorrector if "phonetic_cost" in kwargs \
-        else p1.AdjTapCorrector
+    if "mismatch_cost" in kwargs:
+        cls = combos.MismatchCorrector
+    elif "phonetic_cost" in kwargs:
+        cls = combos.PhoneticAdjCorrector
+    else:
+        cls = p1.AdjTapCorrector
     _CORR = cls(lm, **FROZEN, **kwargs)
 
 
@@ -568,8 +572,12 @@ def main():
 
     # latency, single thread, calibration subset
     subset = calib[:300]
-    cls = combos.PhoneticAdjCorrector if "phonetic_cost" in gen_kwargs \
-        else p1.AdjTapCorrector
+    if "mismatch_cost" in gen_kwargs:
+        cls = combos.MismatchCorrector
+    elif "phonetic_cost" in gen_kwargs:
+        cls = combos.PhoneticAdjCorrector
+    else:
+        cls = p1.AdjTapCorrector
     corr = cls(lm, **FROZEN, **gen_kwargs)
     t0 = time.perf_counter()
     sub_lists = [corr.correct(r["left_context"], r["input_kana"],

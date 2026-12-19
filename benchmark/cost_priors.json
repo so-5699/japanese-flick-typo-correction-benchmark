@@ -2,7 +2,7 @@
   "none": 0.0,
   "modifier_omission_dakuten": 0.7,
   "modifier_omission_small": 0.7,
-  "modifier_extra": 1.2,
+  "modifier_mismatch": 1.0,
   "direction_to_center": 1.0,
   "same_key_direction": 1.6,
   "adjacent_key_same_direction": 1.8,

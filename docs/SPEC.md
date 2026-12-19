@@ -2,7 +2,11 @@
 
 対象: improvement15 subset を既定とするフリック入力のタイポ補正
 （ベンチマーク全体 R@1 64.9%、誤り 57.9%、クリーン誤補正 1.6%、
-Recall@50 99.2%）。本書は improvement18/19/20 の数値を第三者が
+Recall@50 99.2%。いずれも旧版データでの値。2026-12-18の
+仕様修正後の1,726件版での再評価は全体 62.9%、誤り 54.9%、
+Recall@50 98.4%。現行版（1,800件、2026-12-19に種文追加で
+拡張し、濁点↔半濁点の候補生成を追加した構成）での再評価は
+全体 60.2%、誤り 51.6%、Recall@50 98.3%。詳細は FREEZE.md の追記）。本書は improvement18/19/20 の数値を第三者が
 再現・解釈できるようにするための定義集である。数値そのものは
 各 results.json が正本で、本書は定義のみを定める。
 
@@ -89,7 +93,7 @@ gold の5パーセンタイル未満。left は行の left_reading。
 - 群と実測シェア: adjacent（adjacent_key_same_direction +
   adjacent_key_tap）40.4、direction（same_key_direction +
   direction_to_center）21.2、transposition 3.7、
-  modifier（dakuten/small omission + modifier_extra）3.7。
+  modifier（dakuten/small omission）3.7。
 - strict 版: 上記69.0分だけを再正規化し、他タイプ
   （deletion / deletion_sokuon / insertion_double / two_errors）
   の重みは0。
@@ -98,6 +102,8 @@ gold の5パーセンタイル未満。left は行の left_reading。
   合計100で正規化。群内配分は評価行数の比例。
 - EPC overall = 0.895·clean R@1 + 0.105·（重み付き error R@1）。
 - 配分は仮定を含む。実分布の測定値ではない。
+- 2026-12-18追加の modifier_mismatch は、凍結した横山評価の
+  実装ではどの群にも割り当てられていない（重み0として扱う）。
 
 ## 3. 右文脈スコア再現仕様（凍結条件）
 
@@ -200,8 +206,9 @@ improvement20:
 
 ### 現状（improvement20 時点）
 
-- ベンチマーク（data.jsonl、1,847行）は開発中に何度も評価されて
-  きた。評価回数の完全な台帳は無い（各 improvement の REPORT に
+- ベンチマーク（data.jsonl）は開発中に何度も評価されて
+  きた。2026-12-18にデータ仕様を修正し、旧版1,847行から
+  現行版1,726行に再生成し、2026-12-19に種文追加で1,800行に拡張した（旧版の評価履歴は評価台帳に残す）。評価回数の完全な台帳は無い（各 improvement の REPORT に
   「1回評価」と記録された回が中心だが、初期の探索的評価は
   網羅できていない）。
 - 選択は calibration のみ、validation は確認、ベンチマークは

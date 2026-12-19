@@ -1,40 +1,74 @@
 {
-  "records": 1847,
-  "seeds": 317,
-  "by_error_type": {
-    "adjacent_key_same_direction": 240,
+  "benchmark": "japanese-flick-typo-correction-benchmark",
+  "version": "1,800 records (2026-12-19: 14 seeds added to the 1,726-record spec-fixed version; 2026-12-18: modifier_extra removed, modifier_mismatch added; original 1,847)",
+  "records": 1800,
+  "error_records": 1469,
+  "clean_records": 331,
+  "seeds": 272,
+  "splits": {
+    "dev": 290,
+    "train": 1256,
+    "test": 254
+  },
+  "error_type_counts": {
     "adjacent_key_tap": 180,
-    "deletion": 62,
-    "deletion_sokuon": 21,
     "direction_to_center": 180,
-    "insertion_double": 110,
-    "modifier_extra": 130,
-    "modifier_omission_dakuten": 139,
-    "modifier_omission_small": 42,
-    "none": 317,
-    "same_key_direction": 240,
+    "deletion": 79,
+    "adjacent_key_same_direction": 240,
     "transposition": 110,
-    "two_errors": 76
+    "none": 331,
+    "same_key_direction": 240,
+    "modifier_omission_dakuten": 167,
+    "two_errors": 85,
+    "insertion_double": 110,
+    "modifier_mismatch": 12,
+    "deletion_sokuon": 21,
+    "modifier_omission_small": 45
   },
-  "by_split": {
-    "dev": 289,
-    "test": 261,
-    "train": 1297
+  "reference_model": {
+    "configuration": "improvement15 subset configuration + dakuten<->handakuten candidate tier (mismatch_cost 2.4, selected on OOD calibration CV; adopted 2026-12-19). Generation kwargs: adj_cost 2.0, phonetic_cost 2.4, mismatch_cost 2.4 (MismatchCorrector). Model build inputs are the original pre-fix training rows; the regenerated training data was not used for retraining.",
+    "overall_r1": 0.6016666666666667,
+    "overall_r1_ci95": [
+      0.5794444444444444,
+      0.6238888888888889
+    ],
+    "error_r1": 0.5159972770592239,
+    "clean_false_correction": 0.01812688821752266,
+    "clean_pass_through": 0.9818731117824774,
+    "correction_precision": 0.7330754352030948,
+    "harmful_correction_rate": 0.04777777777777778,
+    "candidate_recall50_error": 0.9829816201497618,
+    "yokoyama_epc_full": 0.9284726301568096,
+    "yokoyama_epc_strict": 0.9314629496996539,
+    "real_slices_error_r1": {
+      "jwtd": 0.1905988409529942,
+      "ghtc": 0.14634146341463414
+    },
+    "latency_ms_per_item": 39.84301951666566,
+    "modifier_mismatch_r1": 0.4166666666666667
   },
-  "by_domain": {
-    "daily": 458,
-    "entertainment": 51,
-    "food": 120,
-    "health": 84,
-    "money": 30,
-    "school": 120,
-    "shopping": 57,
-    "sports": 49,
-    "tech": 342,
-    "travel": 247,
-    "weather": 61,
-    "work": 228
+  "frozen_v1_without_tier_on_1800": {
+    "note": "Same 1,800-record benchmark, frozen improvement15 subset configuration without the dakuten<->handakuten tier (measured 2026-12-19 before the tier was added).",
+    "overall_r1": 0.5988888888888889,
+    "error_r1": 0.5125936010891763,
+    "clean_false_correction": 0.01812688821752266,
+    "candidate_recall50_error": 0.9748127978216474,
+    "modifier_mismatch_r1": 0.0
   },
-  "negatives": 317,
-  "ambiguous_observed_common_reading": 15
+  "spec_fixed_1726_reference": {
+    "note": "Frozen configuration on the previous 1,726-record version (2026-12-18). The 1,800-record expansion also slightly changed the LM build corpora through decontamination (Tatoeba -2 rows, mitsume -1 row), so per-type values on unchanged rows can move slightly.",
+    "overall_r1": 0.6286210892236385,
+    "error_r1": 0.5486160397444997,
+    "clean_false_correction": 0.015772870662460567
+  },
+  "azookey_reference_1800": {
+    "note": "azooKey at pinned revision, session-based measurement on the 1,800-record version (2026-12-19). Modifier_mismatch: classic typo on 12/12.",
+    "classic_typo_on_overall_r1": 0.25055555555555553,
+    "classic_typo_on_error_r1": 0.1279782164737917,
+    "classic_typo_off_overall_r1": 0.15222222222222223,
+    "classic_typo_off_error_r1": 0.0013614703880190605,
+    "zenz_auto_overall_r1": 0.18055555555555555,
+    "zenz_auto_error_r1": 0.0068073519400953025
+  },
+  "evaluation_provenance": "expand1800/results.json (frozen on 1,800), expand1800/mismatch_results.json (tier selection + adoption), summary_run.json (azooKey). Validation reproduction matched improvement15 exactly in both runs (error R@1 0.5053, clean false 0.0619)."
 }
