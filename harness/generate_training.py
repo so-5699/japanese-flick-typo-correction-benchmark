@@ -335,7 +335,10 @@ def variants_of_type(reading: str, error_type: str):
             out.append((reading[:pos] + reading[pos + 1:], pos, ch, ""))
         elif error_type == "deletion" and ch in "んー" and 0 < pos < len(reading) - 1:
             out.append((reading[:pos] + reading[pos + 1:], pos, ch, ""))
-        elif error_type == "insertion_double" and ch not in "っゃゅょぁぃぅぇぉー":
+        elif error_type == "insertion_double" and ch not in "っゃゅょぁぃぅぇぉー" \
+                and KANA_INFO.get(ch, {}).get("direction") == "center":
+            # 2026-12-21 spec fix 2: only center (tap) characters are
+            # doubled (see benchmark generate.py for the rationale).
             out.append((reading[:pos + 1] + ch + reading[pos + 1:], pos, "", ch))
         info = KANA_INFO.get(ch)
         if info:
@@ -344,8 +347,13 @@ def variants_of_type(reading: str, error_type: str):
                 center = KEYS[key][2]["center"]
                 out.append((replace_at(reading, pos, center), pos, ch, center))
             elif error_type == "same_key_direction":
+                # 2026-12-21 spec fix 2: 180-degree reversals excluded
+                # (physically implausible; see benchmark generate.py).
+                _OPPOSITE = {("up", "down"), ("down", "up"),
+                             ("left", "right"), ("right", "left")}
                 for other_dir, other in KEYS[key][2].items():
-                    if other != ch and other_dir != "center":
+                    if other != ch and other_dir != "center" \
+                            and (direction, other_dir) not in _OPPOSITE:
                         out.append((replace_at(reading, pos, other), pos, ch, other))
             elif error_type in ("adjacent_key_same_direction", "adjacent_key_tap"):
                 for other_key, (x, y, dirs) in KEYS.items():
@@ -354,7 +362,10 @@ def variants_of_type(reading: str, error_type: str):
                     if error_type == "adjacent_key_same_direction" and direction in dirs:
                         other = dirs[direction]
                         out.append((replace_at(reading, pos, other), pos, ch, other))
-                    if error_type == "adjacent_key_tap":
+                    # 2026-12-21 spec fix 2: adjacent_key_tap only for
+                    # center (tap) characters; a flicked character cannot
+                    # degrade into a neighbouring key's plain tap.
+                    if error_type == "adjacent_key_tap" and direction == "center":
                         center = dirs["center"]
                         if center != ch:
                             out.append((replace_at(reading, pos, center), pos, ch, center))

@@ -1,6 +1,6 @@
 {
   "benchmark": "japanese-flick-typo-correction-benchmark",
-  "version": "1,800 records (2026-12-19: 14 seeds added to the 1,726-record spec-fixed version; 2026-12-18: modifier_extra removed, modifier_mismatch added; original 1,847)",
+  "version": "1,800 records (2026-12-21 spec fix 2: physically implausible flick errors surgically replaced - adjacent_key_tap restricted to center->center (145 replaced), same_key_direction 180-degree reversals removed (61 replaced, plus 18 two_errors records containing them), insertion_double restricted to center-tap doubles (94 replaced); total/splits/type counts unchanged. Training data (100,000) regenerated under the same rules. 2026-12-19: 14 seeds added to the 1,726-record spec-fixed version; 2026-12-18: modifier_extra removed, modifier_mismatch added; original 1,847)",
   "records": 1800,
   "error_records": 1469,
   "clean_records": 331,
@@ -27,25 +27,39 @@
   },
   "reference_model": {
     "configuration": "improvement15 subset configuration + dakuten<->handakuten candidate tier (mismatch_cost 2.4, selected on OOD calibration CV; adopted 2026-12-19). Generation kwargs: adj_cost 2.0, phonetic_cost 2.4, mismatch_cost 2.4 (MismatchCorrector). Model build inputs are the original pre-fix training rows; the regenerated training data was not used for retraining.",
-    "overall_r1": 0.6016666666666667,
+    "overall_r1": 0.6027777777777777,
     "overall_r1_ci95": [
-      0.5794444444444444,
-      0.6238888888888889
+      0.5811111111111111,
+      0.625
     ],
-    "error_r1": 0.5159972770592239,
+    "error_r1": 0.517358747447243,
     "clean_false_correction": 0.01812688821752266,
     "clean_pass_through": 0.9818731117824774,
-    "correction_precision": 0.7330754352030948,
-    "harmful_correction_rate": 0.04777777777777778,
-    "candidate_recall50_error": 0.9829816201497618,
-    "yokoyama_epc_full": 0.9284726301568096,
-    "yokoyama_epc_strict": 0.9314629496996539,
+    "correction_precision": 0.7385811467444121,
+    "harmful_correction_rate": 0.05,
+    "candidate_recall50_error": 0.9877467665078284,
+    "yokoyama_epc_full": 0.9299662954110469,
+    "yokoyama_epc_strict": 0.9338600511489293,
     "real_slices_error_r1": {
       "jwtd": 0.1905988409529942,
       "ghtc": 0.14634146341463414
     },
-    "latency_ms_per_item": 39.84301951666566,
-    "modifier_mismatch_r1": 0.4166666666666667
+    "latency_ms_per_item": 42.14937377667108,
+    "modifier_mismatch_r1": 0.4166666666666667,
+    "per_type_r1": {
+      "adjacent_key_same_direction": 0.5166666666666667,
+      "adjacent_key_tap": 0.40555555555555556,
+      "deletion": 0.08860759493670886,
+      "deletion_sokuon": 0.09523809523809523,
+      "direction_to_center": 0.6944444444444444,
+      "insertion_double": 0.7636363636363637,
+      "modifier_mismatch": 0.4166666666666667,
+      "modifier_omission_dakuten": 0.6047904191616766,
+      "modifier_omission_small": 0.8444444444444444,
+      "same_key_direction": 0.5416666666666666,
+      "transposition": 0.5272727272727272,
+      "two_errors": 0.15294117647058825
+    }
   },
   "frozen_v1_without_tier_on_1800": {
     "note": "Same 1,800-record benchmark, frozen improvement15 subset configuration without the dakuten<->handakuten tier (measured 2026-12-19 before the tier was added).",
@@ -70,5 +84,70 @@
     "zenz_auto_overall_r1": 0.18055555555555555,
     "zenz_auto_error_r1": 0.0068073519400953025
   },
-  "evaluation_provenance": "expand1800/results.json (frozen on 1,800), expand1800/mismatch_results.json (tier selection + adoption), summary_run.json (azooKey). Validation reproduction matched improvement15 exactly in both runs (error R@1 0.5053, clean false 0.0619)."
+  "evaluation_provenance": "specfix2/results.json (frozen configuration on the spec-fix-2 benchmark, 2026-12-21; OOD validation reproduction matched improvement15 exactly: error R@1 0.5053, clean false 0.0619). Previous: expand1800/results.json + expand1800/mismatch_results.json (1,800, 2026-12-19), summary_run.json (azooKey).",
+  "frozen_on_pre_specfix2_1800": {
+    "note": "Frozen configuration on the 1,800-record benchmark before the 2026-12-21 spec fix 2 (values as recorded 2026-12-19).",
+    "overall_r1": 0.6016666666666667,
+    "overall_r1_ci95": [
+      0.5794444444444444,
+      0.6238888888888889
+    ],
+    "error_r1": 0.5159972770592239,
+    "clean_false_correction": 0.01812688821752266,
+    "clean_pass_through": 0.9818731117824774,
+    "correction_precision": 0.7330754352030948,
+    "harmful_correction_rate": 0.04777777777777778,
+    "candidate_recall50_error": 0.9829816201497618,
+    "yokoyama_epc_full": 0.9284726301568096,
+    "yokoyama_epc_strict": 0.9314629496996539,
+    "real_slices_error_r1": {
+      "jwtd": 0.1905988409529942,
+      "ghtc": 0.14634146341463414
+    },
+    "latency_ms_per_item": 39.84301951666566,
+    "modifier_mismatch_r1": 0.4166666666666667
+  },
+  "retrained_model_2026_12_21": {
+    "note": "Model retrained on the spec-fix-2 training data (100,000 records regenerated under the new rules): improvement15 selection procedure re-run (5-fold CV on OOD calibration over the same 6 conditions); 'subset' was selected again (CV objective 0.9766). Candidate generation keeps the dakuten<->handakuten tier (mismatch_cost 2.4). Evaluated once on the spec-fix-2 benchmark.",
+    "condition": "subset (agree=False, subset_expand=True, clean_weight=1.0), full_pair L2=1.0",
+    "cv_objectives": {
+      "base": 0.9762027600758032,
+      "agree": 0.9759530366757584,
+      "subset": 0.9765533110622366,
+      "subset_hn2": 0.9663883043865334,
+      "subset_hn4": 0.9451051467653449,
+      "agree_subset_hn2": 0.9673630614985864
+    },
+    "overall_r1": 0.6005555555555555,
+    "error_r1": 0.5146358066712049,
+    "clean_false_correction": 0.01812688821752266,
+    "correction_precision": 0.73828125,
+    "candidate_recall50_error": 0.9870660313138189,
+    "harmful_correction_rate": 0.05,
+    "per_type_r1": {
+      "adjacent_key_same_direction": 0.5208333333333334,
+      "adjacent_key_tap": 0.40555555555555556,
+      "deletion": 0.08860759493670886,
+      "deletion_sokuon": 0.09523809523809523,
+      "direction_to_center": 0.6944444444444444,
+      "insertion_double": 0.7363636363636363,
+      "modifier_mismatch": 0.4166666666666667,
+      "modifier_omission_dakuten": 0.6047904191616766,
+      "modifier_omission_small": 0.8444444444444444,
+      "same_key_direction": 0.5333333333333333,
+      "transposition": 0.5272727272727272,
+      "two_errors": 0.15294117647058825
+    },
+    "real_slices_error_r1": {
+      "jwtd": 0.1912427559562138,
+      "ghtc": 0.14634146341463414
+    },
+    "latency_ms_per_item": 35.95430834666672,
+    "frozen_model_on_same_benchmark": {
+      "overall_r1": 0.6027777777777777,
+      "error_r1": 0.517358747447243,
+      "clean_false_correction": 0.01812688821752266
+    },
+    "provenance": "specfix2/retrain/results.json (run_retrain15.py + finish_retrain.py after an OOM kill; see specfix2/WORKLOG.md)"
+  }
 }

@@ -520,8 +520,16 @@ def variants(reading: str):
                 center = KEYS[key][2]["center"]
                 yield ("direction_to_center", replace_at(reading, pos, center), pos, ch, center)
             # Wrong direction on the same key.
+            # 2026-12-21 spec fix 2: 180-degree reversals (up<->down,
+            # left<->right) are excluded: flicking in exactly the opposite
+            # direction of the intended flick is physically implausible.
+            # center -> direction slips are kept (a tap that slides into
+            # a flick has no "opposite" direction).
+            _OPPOSITE = {("up", "down"), ("down", "up"),
+                         ("left", "right"), ("right", "left")}
             for other_dir, other in KEYS[key][2].items():
-                if other != ch and other_dir != "center":
+                if other != ch and other_dir != "center" \
+                        and (direction, other_dir) not in _OPPOSITE:
                     yield ("same_key_direction", replace_at(reading, pos, other), pos, ch, other)
             # Neighbouring key, preserving flick direction.
             for other_key, (x, y, dirs) in KEYS.items():
@@ -531,9 +539,15 @@ def variants(reading: str):
                     other = dirs[direction]
                     yield ("adjacent_key_same_direction", replace_at(reading, pos, other),
                            pos, ch, other)
-                center = dirs["center"]
-                if center != ch:
-                    yield ("adjacent_key_tap", replace_at(reading, pos, center), pos, ch, center)
+                # 2026-12-21 spec fix 2: adjacent_key_tap is generated only
+                # for center (tap) characters.  A flicked character
+                # (left/up/right/down) cannot physically degrade into a
+                # neighbouring key's plain tap; flicked-character neighbour
+                # errors are covered by adjacent_key_same_direction only.
+                if direction == "center":
+                    center = dirs["center"]
+                    if center != ch:
+                        yield ("adjacent_key_tap", replace_at(reading, pos, center), pos, ch, center)
 
         if ch == "っ":
             yield ("deletion_sokuon", reading[:pos] + reading[pos + 1:], pos, ch, "")
@@ -541,8 +555,14 @@ def variants(reading: str):
             yield ("deletion", reading[:pos] + reading[pos + 1:], pos, ch, "")
 
     # Double-tap / repeated kana insertion, sampled at a few positions.
+    # 2026-12-21 spec fix 2: only center (tap) characters are doubled.
+    # Repeating a flicked character would require performing the whole
+    # flick gesture twice, and dakuten kana (not in KANA_INFO) would
+    # additionally require repeating the modifier tap; both are
+    # physically implausible as an accidental double input.
     for pos, ch in enumerate(reading):
-        if ch not in "っゃゅょぁぃぅぇぉー":
+        if ch not in "っゃゅょぁぃぅぇぉー" \
+                and KANA_INFO.get(ch, {}).get("direction") == "center":
             yield ("insertion_double", reading[:pos + 1] + ch + reading[pos + 1:], pos, "", ch)
 
     # Adjacent transposition.
